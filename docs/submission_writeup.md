@@ -1,0 +1,29 @@
+# AtomicAds AI: Contextual Targeting Feedback Loop
+
+**Authoritative run:** `atomicads-20261213T070034Z-b727dbf2` | **Mode:** crawl_enriched | **Generated:** 2026-12-13 07:00 UTC
+
+## Method and evidence
+
+The pipeline validates and hashes the three original CSV inputs, preserves source URL strings and row order, and scores each unique URL once. Target matching requires the same normalized domain and a slash-boundary path prefix; `matched_target` is the longest matching target. URL tokens are split on `/`, `-`, `_` and `.`, while dates, identifiers and extensions are treated as structural noise. The URL-first 0-100 heuristic combines campaign-positive and conflicting keyword cues with cosine similarity from a compact local TF-IDF reference. Every score has a readable reason. Score bands are <40 low evidence, 40-69 review, and 70+ strong URL evidence; these are triage bands, not measured labels or probabilities.
+
+Review-band, conflicting, or weak-evidence URLs are eligible for selective content research. This run selected 10 URLs: four successful content outcomes (all four page bodies came from cache), five robots-gated skips, and one HTTP 403 failure. The crawler made 16 HTTP requests, including robots retrievals. It checked robots.txt before page-cache reads, refreshed stale policies, failed closed on unavailable or disallowing policies, used a descriptive user agent, recorded failures, and applied a shared one-request-per-second-per-domain limiter. The run-scoped SQLite cache snapshot and policy freshness metadata are included for audit. These ten URLs are a small sample; mocked tests do not prove universal live compliance.
+
+## Task 1 - score sanity checks
+
+The run scored 10,000 matched and 10,000 missed URL rows. Mean scores were 54.42 and 30.67. Match bands (<40 / 40-69 / 70+): 622 / 9,366 / 12; miss bands: 8,901 / 1,099 / 0. A Realtor.com home-search URL scored 72; a U.S. News crime-risk URL scored 5; a missed Elle Decor trends page scored 68 and remains a review candidate. Across four successfully crawled pages, the mean absolute URL-to-content score gap was 28.75 points and the mean signed change was -27.25 points. One keyword trap, goodhousekeeping.com/home/craft-ideas/a74471010/napkin-folding-ideas, fell from URL score 54 to content score 11. This is a sample observation, not a labeled error.
+
+## Tasks 2 and 3 - audit and discovery
+
+The strongest broad-target audit candidate was zillow.com: 239 matched URLs and 3,836 sampled requests; 3,242 sampled requests (84.52%) came from scores below 40. However, 21 URLs under that target remain in the 40-69 review band, so the removal gate withheld a change. Miss discovery found 1,099 review-band URLs and zero scores at 70+. The highest review candidate was elledecor.com/design-decorate/trends/g9169186/outdated-home-decor-trends at 68 (10 sampled requests). The authoritative output contains zero Add and zero Remove proposals. Counts and rankings use sampled_count, not estimated reach. No target-list change is applied without human approval. No reviewed relevance labels were supplied, so precision, recall, F1, false-positive rate and false-negative rate are unavailable. Score distributions are diagnostics, not accuracy results.
+
+## Task 4 - feedback loop and scale
+
+A production batch should aggregate prior-day matched and missed logs, deduplicate URLs, score URL evidence, and crawl only uncertain candidates. Review site and section proposals weekly; route page candidates to the same human queue. The implemented safeguards require a page score of at least 70 for an Add; section additions need at least three URLs and 80% of sampled traffic at 70+, while site additions need 25 URLs and 90%. A Remove needs at least five URLs, 100 sampled requests, 80% of sampled traffic below 40, a weighted score below 40, and no unresolved, failed, or review-band pages. These are conservative policy thresholds, not thresholds validated against labels. Reviewers approve or reject in the dashboard; append-only SQLite history records the proposal, reviewer, time and notes. Review choices support proposal-quality evaluation but do not train or calibrate the model.
+
+Monitor score-band and topic-token shifts, robots blocks, failures, cache reuse, latency and cost. Drift alerts prompt investigation rather than automatic topic adaptation. The crawler refreshes robots policy after 24 hours, caches successful responses, expires failures after one hour, retries transient errors, and limits each domain to one request per second. The assignment scale scenario is 100 million monthly requests (20 million matched, 80 million missed). This run scored 20,000 unique URLs in 3.251182 seconds (6,151.61 URLs/second) at the URL-scoring stage; the full crawl-enriched batch took 26.269 seconds. These are local measurements, not production-serving benchmarks.
+
+The assumption-based monthly infrastructure estimate is $62.96: host $60.96, storage and logs $2.00, network $0.00. The model assumes 5% URL cardinality, half the measured local throughput, an always-on 2-vCPU/8-GiB host, four monthly crawl batches, and the storage, response-size and egress assumptions in `reports/cost_estimate.json`. It is an estimate, not a measured production bill or vendor quotation. No paid API was used.
+
+## Limits and next work
+
+The optional agent workflow is a fixed deterministic Python graph that calls project tools and records structured events; it does not call an LLM or train a model. The current run reuses cached successful page bodies, and public content or robots rules can change. No relevance labels are available. The in-memory pipeline has only been exercised on the supplied 20,000 rows and has not been benchmarked at millions of unique URLs. Next, collect reviewed labels across score bands and topics, measure precision, recall and calibration, then benchmark streaming ingestion and representative latency before deployment.

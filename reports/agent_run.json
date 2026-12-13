@@ -1,0 +1,3814 @@
+{
+  "run_id": "atomicads-20261213T070034Z-b727dbf2",
+  "run": {
+    "run_id": "atomicads-20261213T070034Z-b727dbf2",
+    "started_at": "2026-12-13T07:00:34.038787+00:00",
+    "authoritative": true,
+    "configuration": {
+      "crawl_limit": 10,
+      "crawler_enabled": true,
+      "scoring_model": "keyword+tfidf-url-baseline",
+      "crawler": {
+        "user_agent": "AtomicAdsAI/0.1 (contextual advertising research; polite crawler)",
+        "min_interval_seconds_per_domain": 1.0,
+        "timeout_seconds": 12.0,
+        "max_bytes": 1500000,
+        "retries": 2,
+        "max_redirects": 3,
+        "robots_policy_ttl_seconds": 86400,
+        "failure_cache_ttl_seconds": 3600,
+        "cache_file_name": "http.sqlite3"
+      }
+    },
+    "input_files": {
+      "target_list": {
+        "file_name": "target_list.csv",
+        "size_bytes": 63438,
+        "sha256": "ddcf6361be11a159cf84774856dc6c9e5e4246b41f936ca4e36501023761fe75"
+      },
+      "match_log": {
+        "file_name": "match_log.csv",
+        "size_bytes": 592861,
+        "sha256": "da59a5b36eb8eeabe75e2e4cdb0568b45418eaf24e6733086bff65bbb4af80b7"
+      },
+      "miss_log": {
+        "file_name": "miss_log.csv",
+        "size_bytes": 677134,
+        "sha256": "a21fa6b7171de3205f74f18b1990c4e589f78ec61e8dd0310758b549bb838a46"
+      }
+    }
+  },
+  "status": "completed",
+  "error": null,
+  "events": [
+    {
+      "sequence": 1,
+      "agent": "Orchestrator Agent",
+      "status": "completed",
+      "started_at": "2026-12-13T07:01:00.431345+00:00",
+      "duration_ms": 0,
+      "summary": "{\"targets\": 1000, \"matches\": 10000, \"misses\": 10000}",
+      "error": null
+    },
+    {
+      "sequence": 2,
+      "agent": "Relevance Agent",
+      "status": "completed",
+      "started_at": "2026-12-13T07:01:00.438176+00:00",
+      "duration_ms": 0,
+      "summary": "{\"matches_scored\": 10000, \"misses_scored\": 10000, \"same_run_results_reused\": true}",
+      "error": null
+    },
+    {
+      "sequence": 3,
+      "agent": "Research Agent",
+      "status": "completed",
+      "started_at": "2026-12-13T07:01:00.438176+00:00",
+      "duration_ms": 0,
+      "summary": "{\"selected_count\": 10, \"outcomes\": {\"crawled\": 4, \"skipped\": 5, \"failed\": 1}, \"same_run_results_reused\": true}",
+      "error": null
+    },
+    {
+      "sequence": 4,
+      "agent": "Audit Agent",
+      "status": "completed",
+      "started_at": "2026-12-13T07:01:00.438176+00:00",
+      "duration_ms": 9,
+      "summary": "{\"targets_audited\": 298}",
+      "error": null
+    },
+    {
+      "sequence": 5,
+      "agent": "Discovery Agent",
+      "status": "completed",
+      "started_at": "2026-12-13T07:01:00.447051+00:00",
+      "duration_ms": 2,
+      "summary": "{\"review_or_relevant_misses\": 1099}",
+      "error": null
+    },
+    {
+      "sequence": 6,
+      "agent": "Recommendation Agent",
+      "status": "completed",
+      "started_at": "2026-12-13T07:01:00.449064+00:00",
+      "duration_ms": 178,
+      "summary": "{\"proposals\": 0}",
+      "error": null
+    },
+    {
+      "sequence": 7,
+      "agent": "Learning Agent",
+      "status": "completed",
+      "started_at": "2026-12-13T07:01:00.620916+00:00",
+      "duration_ms": 24,
+      "summary": "{\"score_summary\": {\"matches\": {\"url_count\": 10000, \"sampled_count\": 193125, \"score_min\": 5, \"score_max\": 72, \"score_mean\": 54.42, \"score_bands\": {\"review\": 9366, \"not_relevant\": 622, \"relevant\": 12}, \"sampled_count_by_band\": {\"review\": 181219, \"not_relevant\": 11605, \"relevant\": 301}}, \"misses\": {\"url_count\": 10000, \"sampled_count\": 108392, \"score_min\": 0, \"score_max\": 68, \"score_mean\": 30.67, \"score_bands\": {\"not_relevant\": 8901, \"review\": 1099}, \"sampled_count_by_band\": {\"not_relevant\": 96456, \"review\": 11936}}}, \"label_status\": \"no human-reviewed labels supplied; no model update performed\", \"next_action\": \"collect reviewed examples before calibration or learning\"}",
+      "error": null
+    },
+    {
+      "sequence": 8,
+      "agent": "Human Approval Gate",
+      "status": "completed",
+      "started_at": "2026-12-13T07:01:00.645032+00:00",
+      "duration_ms": 0,
+      "summary": "{\"pending_recommendation_ids\": [], \"live_target_list_modified\": false}",
+      "error": null
+    }
+  ],
+  "recommendations": [],
+  "match_audit": [
+    {
+      "target": "zillow.com",
+      "url_count": 239,
+      "sampled_count": 3836,
+      "traffic_weighted_score": 34.11,
+      "irrelevant_url_count": 218,
+      "irrelevant_sampled_count": 3242,
+      "irrelevant_traffic_share": 0.8452,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realtor.com",
+      "url_count": 8624,
+      "sampled_count": 161102,
+      "traffic_weighted_score": 55.53,
+      "irrelevant_url_count": 146,
+      "irrelevant_sampled_count": 2934,
+      "irrelevant_traffic_share": 0.0182,
+      "relevant_url_count": 9
+    },
+    {
+      "target": "homesandgardens.com/kitchens",
+      "url_count": 46,
+      "sampled_count": 1110,
+      "traffic_weighted_score": 39.09,
+      "irrelevant_url_count": 34,
+      "irrelevant_sampled_count": 868,
+      "irrelevant_traffic_share": 0.782,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "remax.ca",
+      "url_count": 51,
+      "sampled_count": 689,
+      "traffic_weighted_score": 31.33,
+      "irrelevant_url_count": 51,
+      "irrelevant_sampled_count": 689,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "theoldhouselife.com",
+      "url_count": 41,
+      "sampled_count": 902,
+      "traffic_weighted_score": 41.77,
+      "irrelevant_url_count": 24,
+      "irrelevant_sampled_count": 511,
+      "irrelevant_traffic_share": 0.5665,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "jerseydigs.com",
+      "url_count": 20,
+      "sampled_count": 416,
+      "traffic_weighted_score": 36.21,
+      "irrelevant_url_count": 17,
+      "irrelevant_sampled_count": 364,
+      "irrelevant_traffic_share": 0.875,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "rightmove.co.uk",
+      "url_count": 9,
+      "sampled_count": 320,
+      "traffic_weighted_score": 31.03,
+      "irrelevant_url_count": 9,
+      "irrelevant_sampled_count": 320,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realestate.usnews.com",
+      "url_count": 11,
+      "sampled_count": 282,
+      "traffic_weighted_score": 35.31,
+      "irrelevant_url_count": 10,
+      "irrelevant_sampled_count": 252,
+      "irrelevant_traffic_share": 0.8936,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realtor.ca",
+      "url_count": 14,
+      "sampled_count": 225,
+      "traffic_weighted_score": 35.0,
+      "irrelevant_url_count": 14,
+      "irrelevant_sampled_count": 225,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/room-decorating/bathrooms",
+      "url_count": 10,
+      "sampled_count": 287,
+      "traffic_weighted_score": 43.34,
+      "irrelevant_url_count": 4,
+      "irrelevant_sampled_count": 122,
+      "irrelevant_traffic_share": 0.4251,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "goodhousekeeping.com/home",
+      "url_count": 179,
+      "sampled_count": 5139,
+      "traffic_weighted_score": 52.94,
+      "irrelevant_url_count": 2,
+      "irrelevant_sampled_count": 120,
+      "irrelevant_traffic_share": 0.0234,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/room-decorating/bedrooms",
+      "url_count": 6,
+      "sampled_count": 128,
+      "traffic_weighted_score": 40.54,
+      "irrelevant_url_count": 5,
+      "irrelevant_sampled_count": 103,
+      "irrelevant_traffic_share": 0.8047,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/room-decorating/kitchens",
+      "url_count": 14,
+      "sampled_count": 433,
+      "traffic_weighted_score": 45.88,
+      "irrelevant_url_count": 2,
+      "irrelevant_sampled_count": 93,
+      "irrelevant_traffic_share": 0.2148,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "tinyhousetalk.com",
+      "url_count": 9,
+      "sampled_count": 136,
+      "traffic_weighted_score": 44.97,
+      "irrelevant_url_count": 6,
+      "irrelevant_sampled_count": 89,
+      "irrelevant_traffic_share": 0.6544,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/room-decorating/kitchens/g623/beautiful-designer-kitchens",
+      "url_count": 1,
+      "sampled_count": 81,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 81,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "oldhousedreams.com",
+      "url_count": 5,
+      "sampled_count": 77,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 5,
+      "irrelevant_sampled_count": 77,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "daft.ie",
+      "url_count": 5,
+      "sampled_count": 66,
+      "traffic_weighted_score": 35.0,
+      "irrelevant_url_count": 5,
+      "irrelevant_sampled_count": 66,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/room-decorating/colors/g65720454/front-door-color-ideas",
+      "url_count": 1,
+      "sampled_count": 57,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 57,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "newsday.com/real-estate",
+      "url_count": 6,
+      "sampled_count": 155,
+      "traffic_weighted_score": 40.9,
+      "irrelevant_url_count": 2,
+      "irrelevant_sampled_count": 56,
+      "irrelevant_traffic_share": 0.3613,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/room-decorating/colors/g70063666/neutral-paint-colors-designer-favorites",
+      "url_count": 1,
+      "sampled_count": 49,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 49,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/room-decorating/dining-rooms",
+      "url_count": 2,
+      "sampled_count": 44,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 2,
+      "irrelevant_sampled_count": 44,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "remax.com",
+      "url_count": 21,
+      "sampled_count": 323,
+      "traffic_weighted_score": 59.84,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 43,
+      "irrelevant_traffic_share": 0.1331,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "wsj.com/real-estate",
+      "url_count": 6,
+      "sampled_count": 125,
+      "traffic_weighted_score": 40.06,
+      "irrelevant_url_count": 2,
+      "irrelevant_sampled_count": 43,
+      "irrelevant_traffic_share": 0.344,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/designer-loved-paint-from-sherwin-williams-12058191",
+      "url_count": 1,
+      "sampled_count": 40,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 40,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/christmas-decorating-trends-2026-12249603",
+      "url_count": 1,
+      "sampled_count": 39,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 39,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/crafts-diy",
+      "url_count": 10,
+      "sampled_count": 334,
+      "traffic_weighted_score": 52.46,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 38,
+      "irrelevant_traffic_share": 0.1138,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "omaha.com/life-entertainment/local/home-gardening",
+      "url_count": 2,
+      "sampled_count": 36,
+      "traffic_weighted_score": 18.0,
+      "irrelevant_url_count": 2,
+      "irrelevant_sampled_count": 36,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "atlanta.urbanize.city",
+      "url_count": 4,
+      "sampled_count": 86,
+      "traffic_weighted_score": 42.62,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 35,
+      "irrelevant_traffic_share": 0.407,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "storeys.com",
+      "url_count": 2,
+      "sampled_count": 35,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 2,
+      "irrelevant_sampled_count": 35,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/solved/how-to-install-vinyl-plank-flooring",
+      "url_count": 1,
+      "sampled_count": 34,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 34,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "chicago.urbanize.city",
+      "url_count": 2,
+      "sampled_count": 29,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 2,
+      "irrelevant_sampled_count": 29,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "ktnv.com/neighborhoods",
+      "url_count": 2,
+      "sampled_count": 29,
+      "traffic_weighted_score": 22.28,
+      "irrelevant_url_count": 2,
+      "irrelevant_sampled_count": 29,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nymag.com/strategist/article/best-artificial-fake-christmas-trees.html",
+      "url_count": 1,
+      "sampled_count": 29,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 29,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "jane-athome.com/color-trends-colors-of-the-year-2027",
+      "url_count": 1,
+      "sampled_count": 28,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 28,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "younghouselove.com/making-our-house-hurricane-ready",
+      "url_count": 1,
+      "sampled_count": 28,
+      "traffic_weighted_score": 22.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 28,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/hardie-exterior-color-of-the-year-2027-12258780",
+      "url_count": 1,
+      "sampled_count": 27,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 27,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/room-decorating/colors/g2162/best-blue-paint-colors",
+      "url_count": 1,
+      "sampled_count": 26,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 26,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "blesserhouse.com/the-best-white-paint-colors-for-every-room-direction-use-this-compass-trick",
+      "url_count": 1,
+      "sampled_count": 25,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 25,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "businessinsider.com/governors-mansions-in-the-us-photos-2019-8",
+      "url_count": 1,
+      "sampled_count": 25,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 25,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/common-houseplant-pests-11697543",
+      "url_count": 1,
+      "sampled_count": 24,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 24,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "goodhousekeeping.com/home/decorating-ideas",
+      "url_count": 55,
+      "sampled_count": 1721,
+      "traffic_weighted_score": 55.24,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 23,
+      "irrelevant_traffic_share": 0.0134,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "houstonchronicle.com/business/real-estate",
+      "url_count": 2,
+      "sampled_count": 59,
+      "traffic_weighted_score": 37.69,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 23,
+      "irrelevant_traffic_share": 0.3898,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "mansionglobal.com",
+      "url_count": 5,
+      "sampled_count": 95,
+      "traffic_weighted_score": 45.43,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 23,
+      "irrelevant_traffic_share": 0.2421,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bhg.com/curb-appeal-trends-to-skip-12189989",
+      "url_count": 1,
+      "sampled_count": 22,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 22,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "blesserhouse.com/12-trending-burgundy-paint-colors-recommended-by-designers",
+      "url_count": 1,
+      "sampled_count": 22,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 22,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "robbreport.com/shelter/homes-for-sale",
+      "url_count": 11,
+      "sampled_count": 232,
+      "traffic_weighted_score": 60.93,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 22,
+      "irrelevant_traffic_share": 0.0948,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "rvinspiration.com/renovate/22-creative-rv-dinette-replacement-ideas",
+      "url_count": 1,
+      "sampled_count": 22,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 22,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/11/30/realestate",
+      "url_count": 3,
+      "sampled_count": 65,
+      "traffic_weighted_score": 43.4,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 21,
+      "irrelevant_traffic_share": 0.3231,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bostonmagazine.com/property",
+      "url_count": 2,
+      "sampled_count": 62,
+      "traffic_weighted_score": 44.77,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 20,
+      "irrelevant_traffic_share": 0.3226,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "protoolreviews.com/best-battery-chainsaws-reviews",
+      "url_count": 1,
+      "sampled_count": 19,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 19,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "palmbeachpost.com/story/business/real-estate/2026",
+      "url_count": 5,
+      "sampled_count": 128,
+      "traffic_weighted_score": 46.92,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 18,
+      "irrelevant_traffic_share": 0.1406,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "richmond.com/life-entertainment/local/home-gardening",
+      "url_count": 1,
+      "sampled_count": 18,
+      "traffic_weighted_score": 18.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 18,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "veranda.com/shopping/home-accessories/g73690621/best-white-elephant-gifts",
+      "url_count": 1,
+      "sampled_count": 18,
+      "traffic_weighted_score": 21.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 18,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "blesserhouse.com/12-best-sage-green-paint-colors-for-a-relaxing-room",
+      "url_count": 1,
+      "sampled_count": 17,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 17,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "expressnews.com/business/real-estate",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 27.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 16,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/dining-rooms",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 16,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "younghouselove.com/how-to-build-garage-shelving",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 16,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/best-40x60-barndominiums",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 15,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "charlesandhudson.com/garageskins-give-you-a-wood-look-without-the-cost",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 15,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "kiplinger.com/real-estate/places-to-live",
+      "url_count": 2,
+      "sampled_count": 67,
+      "traffic_weighted_score": 43.18,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 15,
+      "irrelevant_traffic_share": 0.2239,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "newengland.com/living",
+      "url_count": 3,
+      "sampled_count": 51,
+      "traffic_weighted_score": 39.82,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 15,
+      "irrelevant_traffic_share": 0.2941,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "blesserhouse.com/how-to-install-sheet-vinyl-flooring-over-tile",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 14,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "fourgenerationsoneroof.com/bifold-closet-door-makeover-a-small-space-big-impact-diy",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 14,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "gardenerspath.com/plants/houseplants/peace-lilies-toxic",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 14,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "jane-athome.com/best-colors-for-relaxing-bedroom",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 14,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "jane-athome.com/blue-and-white-christmas-decorating-ideas",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 14,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "maisondepax.com/the-best-blue-gray-paint-colors-for-any-space",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 14,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thehomesihavemade.com/cover-rental-floors",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 9.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 14,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "veranda.com/decorating-ideas/color-ideas/a73297999/paint-color-trends-2027",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 14,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/06/real-estate",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 24.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 13,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/ideal-day-and-night-thermostat-temperatures-when-it-is-cold-12251430",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 13,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "whatnow.com/atlanta/real-estate",
+      "url_count": 3,
+      "sampled_count": 55,
+      "traffic_weighted_score": 42.25,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 13,
+      "irrelevant_traffic_share": 0.2364,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "blesserhouse.com/the-best-paint-colors-for-gray-trim",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 12,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "gardenerspath.com/plants/houseplants/grow-ponytail-palm",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 12,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "idealhome.co.uk/house-manual",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 35.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 12,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "inquirer.com/real-estate",
+      "url_count": 10,
+      "sampled_count": 317,
+      "traffic_weighted_score": 54.1,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 12,
+      "irrelevant_traffic_share": 0.0379,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "madison.com/life-entertainment/local/home-gardening",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 18.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 12,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "theturquoisehome.com/paint-colors-that-go-with-oak-cabinets",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 38.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 12,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "journalnow.com/life-entertainment/local/home-gardening",
+      "url_count": 1,
+      "sampled_count": 11,
+      "traffic_weighted_score": 18.0,
+      "irrelevant_url_count": 1,
+      "irrelevant_sampled_count": 11,
+      "irrelevant_traffic_share": 1.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "androidcentral.com/accessories/smart-home",
+      "url_count": 1,
+      "sampled_count": 26,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "aol.com/home-garden",
+      "url_count": 1,
+      "sampled_count": 25,
+      "traffic_weighted_score": 60.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "apartmenttherapy.com/amanda-seyfried-homes-real-estate-37697661",
+      "url_count": 1,
+      "sampled_count": 20,
+      "traffic_weighted_score": 56.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "apartmenttherapy.com/hobbies-to-do-at-home-37381449",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/1-bedroom-barndominium-floor-plans",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 63.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/2-bedroom-barndominium-floor-plans",
+      "url_count": 1,
+      "sampled_count": 25,
+      "traffic_weighted_score": 63.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/3-bedroom-barndominium-floor-plans",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 63.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/amazing-two-story-barndominium-floor-plans",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 63.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-floor-plans-with-2-master-suites",
+      "url_count": 1,
+      "sampled_count": 19,
+      "traffic_weighted_score": 63.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-floor-plans-with-breezeway",
+      "url_count": 1,
+      "sampled_count": 25,
+      "traffic_weighted_score": 63.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-floor-plans-with-shop",
+      "url_count": 1,
+      "sampled_count": 30,
+      "traffic_weighted_score": 63.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/bco-40025",
+      "url_count": 1,
+      "sampled_count": 25,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/bco-40046",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/bco-40066",
+      "url_count": 1,
+      "sampled_count": 26,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/bg-20018",
+      "url_count": 1,
+      "sampled_count": 19,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/bp-2001-r",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/hb-40501",
+      "url_count": 1,
+      "sampled_count": 28,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/pl-60707",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/pl-61302",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/pl-61303",
+      "url_count": 1,
+      "sampled_count": 19,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/pl-61313",
+      "url_count": 1,
+      "sampled_count": 23,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/pl-62323",
+      "url_count": 1,
+      "sampled_count": 28,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/pl-62519",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/pl-64017",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/rp-10003-henry",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/barndominium-plans/rp-10004",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/house-plans",
+      "url_count": 1,
+      "sampled_count": 25,
+      "traffic_weighted_score": 52.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/single-story-barndominium-floor-plans",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 63.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "barndominiumlife.com/small-barndominium-floor-plans",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 63.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bhg.com/bathroom",
+      "url_count": 4,
+      "sampled_count": 63,
+      "traffic_weighted_score": 47.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bhg.com/bathroom/shower-bath/walk-in-showers",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 47.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bhg.com/home-improvement",
+      "url_count": 1,
+      "sampled_count": 11,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bhg.com/home-improvement/advice/expert-advice/must-have-home-upgrades",
+      "url_count": 1,
+      "sampled_count": 26,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bhg.com/home-improvement/exteriors/curb-appeal",
+      "url_count": 1,
+      "sampled_count": 23,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bhg.com/home-improvement/walls/wallpapering",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bhg.com/kitchen",
+      "url_count": 7,
+      "sampled_count": 136,
+      "traffic_weighted_score": 46.12,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bhg.com/kitchen/remodeling/makeover/before-and-after-kitchens",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 51.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bhg.com/living-room-paint-colors-8584790",
+      "url_count": 1,
+      "sampled_count": 17,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bhg.com/small-bathroom-walk-in-showers-11809198",
+      "url_count": 1,
+      "sampled_count": 23,
+      "traffic_weighted_score": 47.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bobvila.com/articles/caulking-the-bathroom",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 47.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bobvila.com/articles/diy-pest-free-home",
+      "url_count": 1,
+      "sampled_count": 20,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "bobvila.com/lawn-and-garden",
+      "url_count": 9,
+      "sampled_count": 173,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "boston.com/category/real-estate",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "boston.com/real-estate/home-buying/2026/10/21/home-value-estimates-zillow-redfin",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 72.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 1
+    },
+    {
+      "target": "boston.com/real-estate/home-of-the-week/2026/11/30",
+      "url_count": 1,
+      "sampled_count": 22,
+      "traffic_weighted_score": 58.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "boston.com/real-estate/latest-sales/2026/11/25",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 56.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "cbsnews.com/minnesota/news/minnesota-pay-property-taxes-bills-levies",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 43.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "cnet.com/home/security/best-carbon-monoxide-detector",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "cnet.com/home/smart-home",
+      "url_count": 16,
+      "sampled_count": 349,
+      "traffic_weighted_score": 53.91,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "cnet.com/personal-finance/home-equity",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 56.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "cnet.com/personal-finance/mortgages/best-mortgage-lenders",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 59.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "cottagelife.com/realestate",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "countryliving.com/home-design",
+      "url_count": 5,
+      "sampled_count": 142,
+      "traffic_weighted_score": 63.85,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "countryliving.com/home-design/color",
+      "url_count": 10,
+      "sampled_count": 191,
+      "traffic_weighted_score": 66.34,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "countryliving.com/home-design/decorating-ideas",
+      "url_count": 40,
+      "sampled_count": 1244,
+      "traffic_weighted_score": 66.36,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "countryliving.com/home-design/house-tours",
+      "url_count": 1,
+      "sampled_count": 43,
+      "traffic_weighted_score": 67.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "countryliving.com/real-estate",
+      "url_count": 1,
+      "sampled_count": 57,
+      "traffic_weighted_score": 60.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "countryliving.com/remodeling-renovation/home-makeovers",
+      "url_count": 1,
+      "sampled_count": 21,
+      "traffic_weighted_score": 60.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "countryliving.com/remodeling-renovation/home-makeovers/g32468539/best-bedroom-paint-colors-ideas",
+      "url_count": 1,
+      "sampled_count": 77,
+      "traffic_weighted_score": 61.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "ctinsider.com/realestate",
+      "url_count": 2,
+      "sampled_count": 31,
+      "traffic_weighted_score": 53.29,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "ctpost.com/realestate",
+      "url_count": 3,
+      "sampled_count": 59,
+      "traffic_weighted_score": 52.68,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "dallasnews.com/business/real-estate",
+      "url_count": 2,
+      "sampled_count": 34,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "domino.com/renovation",
+      "url_count": 4,
+      "sampled_count": 66,
+      "traffic_weighted_score": 54.82,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "drivenbydecor.com/bathroom-measurements-towel-bar-toilet-paper-holder",
+      "url_count": 1,
+      "sampled_count": 27,
+      "traffic_weighted_score": 47.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "drivenbydecor.com/best-phone-apps-home-decorating-design",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 58.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "drivenbydecor.com/favorite-tips-mixing-metals-home",
+      "url_count": 1,
+      "sampled_count": 20,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "elledecor.com/design-decorate/interior-designers",
+      "url_count": 4,
+      "sampled_count": 133,
+      "traffic_weighted_score": 62.15,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 1
+    },
+    {
+      "target": "elledecor.com/home-remodeling-renovating/home-renovation",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 61.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "financebuzz.com/news/cities-may-become-retirement-hot-spots",
+      "url_count": 1,
+      "sampled_count": 27,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "financialpost.com/real-estate",
+      "url_count": 3,
+      "sampled_count": 55,
+      "traffic_weighted_score": 61.45,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "financialpost.com/real-estate/best-reverse-mortgage-rates-canada",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 63.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "fourgenerationsoneroof.com/2025-split-level-renovation-checklist-dos-donts",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "foxbusiness.com/real-estate",
+      "url_count": 2,
+      "sampled_count": 63,
+      "traffic_weighted_score": 49.51,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "fromhousetohome.com/living-room-with-angled-fireplace",
+      "url_count": 1,
+      "sampled_count": 18,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "fromhousetohome.com/small-home-office-layout-ideas",
+      "url_count": 1,
+      "sampled_count": 17,
+      "traffic_weighted_score": 44.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "gardenerspath.com/how-to/design",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 51.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "goodhousekeeping.com/home/renovation",
+      "url_count": 12,
+      "sampled_count": 346,
+      "traffic_weighted_score": 60.81,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "greenwichtime.com/realestate",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "hgtv.com/decorating/bathrooms",
+      "url_count": 1,
+      "sampled_count": 20,
+      "traffic_weighted_score": 60.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "hgtv.com/decorating/bathrooms/99-stylish-bathroom-design-ideas-youll-love-pictures",
+      "url_count": 1,
+      "sampled_count": 19,
+      "traffic_weighted_score": 60.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "hgtv.com/decorating/design-ideas/popular-architectural-home-styles-pictures",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 58.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "hgtv.com/shows/fixer-upper-colorado-mountain-house/chip-and-joanna-gaines-fixer-upper-colorado-home-renovation-pictures",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 62.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "hgtv.com/shows/one-thing-five-ways/10-trendy-bathroom-color-schemes-pictures",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 47.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor",
+      "url_count": 42,
+      "sampled_count": 1233,
+      "traffic_weighted_score": 54.13,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/bathrooms/bathroom-trends-2027",
+      "url_count": 1,
+      "sampled_count": 33,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/bathrooms/color-drenched-bathrooms",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/bedrooms/ask-an-editor-quince-bedding-gifts",
+      "url_count": 1,
+      "sampled_count": 18,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/bedrooms/on-my-mind-quince-sheet-gifts",
+      "url_count": 1,
+      "sampled_count": 26,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/bedrooms/quince-bedding-gifts-experts-are-buying",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 51.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/kitchens/60s-kitchen-colors-making-a-comeback",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 51.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/kitchens/how-to-choose-a-kitchen-backsplash",
+      "url_count": 1,
+      "sampled_count": 22,
+      "traffic_weighted_score": 51.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/kitchens/kitchen-cabinet-trends-2027",
+      "url_count": 1,
+      "sampled_count": 58,
+      "traffic_weighted_score": 51.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/kitchens/kitchen-color-trends-2027",
+      "url_count": 1,
+      "sampled_count": 35,
+      "traffic_weighted_score": 51.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/kitchens/kitchen-colors-designers-want-to-see-more-of",
+      "url_count": 1,
+      "sampled_count": 25,
+      "traffic_weighted_score": 51.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/kitchens/kitchen-trends-2027",
+      "url_count": 1,
+      "sampled_count": 50,
+      "traffic_weighted_score": 51.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/living-rooms/living-room-furniture-trends-2027",
+      "url_count": 1,
+      "sampled_count": 25,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/paint/best-benjamin-moore-neutral-paints",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/paint/color-trends-2027",
+      "url_count": 1,
+      "sampled_count": 23,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/paint/paint-trends-2027",
+      "url_count": 1,
+      "sampled_count": 26,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/paint/pantone-color-of-the-year-2027-predictions",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/pattern-trends-2027",
+      "url_count": 1,
+      "sampled_count": 21,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/rooms/kitchens",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/seasonal",
+      "url_count": 7,
+      "sampled_count": 164,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/decor/seasonal/holiday-decor-themes-2026",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/ideas/christmas-porch-decor-ideas",
+      "url_count": 1,
+      "sampled_count": 29,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/ideas/kitchen-cabinet-ideas",
+      "url_count": 1,
+      "sampled_count": 52,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/ideas/kitchen-layout-ideas",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/ideas/living-room-sofa-ideas",
+      "url_count": 1,
+      "sampled_count": 20,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/interior-design",
+      "url_count": 56,
+      "sampled_count": 1228,
+      "traffic_weighted_score": 61.09,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/interior-design/how-to-choose-a-couch-color",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 61.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/interior-design/how-to-style-a-couch",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 61.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/interior-design/outdoor-christmas-decorating-ideas-2025",
+      "url_count": 1,
+      "sampled_count": 17,
+      "traffic_weighted_score": 58.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/interior-design/traditional-christmas-decor-ideas",
+      "url_count": 1,
+      "sampled_count": 27,
+      "traffic_weighted_score": 62.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/solved/how-to-hook-up-generator-to-your-house-safely-simply",
+      "url_count": 1,
+      "sampled_count": 17,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "homesandgardens.com/spaces/decorating/kitchen-colour-ideas-203697",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/design-inspiration/a41613197/types-of-interior-design-styles",
+      "url_count": 1,
+      "sampled_count": 89,
+      "traffic_weighted_score": 62.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/design-inspiration/a74275515/estate-sale-antiques-designers",
+      "url_count": 1,
+      "sampled_count": 46,
+      "traffic_weighted_score": 44.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/design-inspiration/real-estate",
+      "url_count": 5,
+      "sampled_count": 116,
+      "traffic_weighted_score": 54.69,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/design-inspiration/real-estate/g71665388/most-affordable-beach-towns-2026",
+      "url_count": 1,
+      "sampled_count": 80,
+      "traffic_weighted_score": 50.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/design-inspiration/real-estate/g73598492/countries-that-give-citizenship-for-real-estate",
+      "url_count": 1,
+      "sampled_count": 79,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/home-remodeling",
+      "url_count": 12,
+      "sampled_count": 235,
+      "traffic_weighted_score": 60.28,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/home-remodeling/interior-designers",
+      "url_count": 5,
+      "sampled_count": 93,
+      "traffic_weighted_score": 65.74,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 1
+    },
+    {
+      "target": "housebeautiful.com/home-remodeling/renovation",
+      "url_count": 5,
+      "sampled_count": 138,
+      "traffic_weighted_score": 61.12,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/room-decorating/colors/g1181/living-room-paint-color-ideas",
+      "url_count": 1,
+      "sampled_count": 66,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "housebeautiful.com/room-decorating/kitchens/a73404036/kitchen-features-everyone-asking-for-in-2027",
+      "url_count": 1,
+      "sampled_count": 47,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "hydrangeatreehouse.com/5x8-bathroom-layout",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 47.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "investopedia.com/articles/personal-finance/083115/renting-vs-owning-home-pros-and-cons.asp",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "jane-athome.com/2027-home-decor-trends",
+      "url_count": 1,
+      "sampled_count": 22,
+      "traffic_weighted_score": 62.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "jane-athome.com/classic-christmas-decor-ideas",
+      "url_count": 1,
+      "sampled_count": 19,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "jane-athome.com/top-interior-design-styles-trends-2027",
+      "url_count": 1,
+      "sampled_count": 30,
+      "traffic_weighted_score": 61.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "kiplinger.com/real-estate",
+      "url_count": 3,
+      "sampled_count": 90,
+      "traffic_weighted_score": 53.67,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "kiplinger.com/real-estate/real-estate-investing",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "kxan.com/news/housing",
+      "url_count": 1,
+      "sampled_count": 55,
+      "traffic_weighted_score": 60.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "latimes.com/hotproperty/home-decor",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 62.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "miamiherald.com/news/business/real-estate-news",
+      "url_count": 4,
+      "sampled_count": 77,
+      "traffic_weighted_score": 55.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "midwestliving.com/beautiful-christmas-living-rooms-11863213",
+      "url_count": 1,
+      "sampled_count": 20,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "missmustardseed.com/christmas-kitchen-2025",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "newscentermaine.com/article/news/local/housing",
+      "url_count": 2,
+      "sampled_count": 45,
+      "traffic_weighted_score": 66.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "newstimes.com/realestate",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 56.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nhregister.com/realestate",
+      "url_count": 1,
+      "sampled_count": 17,
+      "traffic_weighted_score": 56.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/02/real-estate/california-home-where-theranos-scientist-died-by-suicide-sells-for-5m",
+      "url_count": 1,
+      "sampled_count": 20,
+      "traffic_weighted_score": 58.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/03/real-estate/nyc-woman-discovers-shes-been-paying-her-neighbors-electricity-bill-for-10-years",
+      "url_count": 1,
+      "sampled_count": 87,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/04/real-estate/lennar-buyers-say-their-homes-are-splitting-in-half-and-filled-with-mold",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 56.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/04/real-estate/one-of-nycs-final-gilded-age-buildings-sells-for-42m",
+      "url_count": 1,
+      "sampled_count": 26,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/09/real-estate",
+      "url_count": 3,
+      "sampled_count": 157,
+      "traffic_weighted_score": 52.24,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/11/real-estate",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/12/real-estate",
+      "url_count": 1,
+      "sampled_count": 17,
+      "traffic_weighted_score": 55.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/16/real-estate",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 58.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/17/real-estate",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/18/real-estate",
+      "url_count": 3,
+      "sampled_count": 73,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/19/real-estate",
+      "url_count": 1,
+      "sampled_count": 29,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/20/real-estate",
+      "url_count": 1,
+      "sampled_count": 23,
+      "traffic_weighted_score": 58.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/23/real-estate",
+      "url_count": 2,
+      "sampled_count": 59,
+      "traffic_weighted_score": 63.83,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/24/real-estate",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 58.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/25/real-estate",
+      "url_count": 4,
+      "sampled_count": 72,
+      "traffic_weighted_score": 51.71,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/26/real-estate",
+      "url_count": 3,
+      "sampled_count": 134,
+      "traffic_weighted_score": 53.66,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/28/real-estate",
+      "url_count": 1,
+      "sampled_count": 65,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/2026/11/30/real-estate",
+      "url_count": 5,
+      "sampled_count": 263,
+      "traffic_weighted_score": 51.14,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nypost.com/real-estate",
+      "url_count": 1,
+      "sampled_count": 74,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/09/21/realestate/renters-brooklyn-senior-citizen.html",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/10/05/realestate/sisters-renting-williamsbug-brooklyn.html",
+      "url_count": 1,
+      "sampled_count": 14,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/11/11/realestate",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/11/13/realestate",
+      "url_count": 1,
+      "sampled_count": 19,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/11/16/realestate",
+      "url_count": 2,
+      "sampled_count": 41,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/11/20/realestate",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 56.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/11/23/realestate",
+      "url_count": 1,
+      "sampled_count": 25,
+      "traffic_weighted_score": 64.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/11/24/realestate",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 66.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/11/26/realestate",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/11/27/realestate",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 66.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/2026/11/29/realestate",
+      "url_count": 1,
+      "sampled_count": 23,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "nytimes.com/quiz/2026/11/19/realestate",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "palmbeachpost.com/business/real-estate",
+      "url_count": 1,
+      "sampled_count": 26,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "palmbeachpost.com/story/business/real-estate/2026/11/30",
+      "url_count": 1,
+      "sampled_count": 21,
+      "traffic_weighted_score": 49.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "pcmag.com/picks/the-best-smart-home-devices",
+      "url_count": 1,
+      "sampled_count": 84,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/2027-antique-decor-trends-12065540",
+      "url_count": 1,
+      "sampled_count": 17,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/2027-kitchen-island-trends-12240388",
+      "url_count": 1,
+      "sampled_count": 17,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/2027-kitchen-trends-floor-and-decor-12236979",
+      "url_count": 1,
+      "sampled_count": 22,
+      "traffic_weighted_score": 50.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/benjamin-moore-living-room-paint-colors-designers-love-12251322",
+      "url_count": 1,
+      "sampled_count": 32,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/holidays-entertaining/holidays/christmas/decoration-ideas/holiday-front-door-decor-ideas",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/home-projects-millennials-dont-want-to-tackle-12187011",
+      "url_count": 1,
+      "sampled_count": 17,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/nkba-2027-kitchen-trends-report-12177604",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/thrift-store-finds-that-make-home-look-more-expensive-12245295",
+      "url_count": 1,
+      "sampled_count": 44,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/vintage-kitchen-items-you-should-never-pass-up-thrifting-12058373",
+      "url_count": 1,
+      "sampled_count": 27,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "realsimple.com/what-chic-homes-have-in-common-12159651",
+      "url_count": 1,
+      "sampled_count": 20,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "rvinspiration.com/decorate/space-saving-christmas-decor-ideas",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "sfchronicle.com/realestate",
+      "url_count": 3,
+      "sampled_count": 59,
+      "traffic_weighted_score": 52.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "sfchronicle.com/sf/article/presidio-san-francisco-307-homes-little-sisters-22535887.php",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "sfgate.com/realestate",
+      "url_count": 2,
+      "sampled_count": 75,
+      "traffic_weighted_score": 55.76,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "southernliving.com/home/decor",
+      "url_count": 2,
+      "sampled_count": 33,
+      "traffic_weighted_score": 62.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "stamfordadvocate.com/realestate",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 56.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "techradar.com/home/smart-home",
+      "url_count": 1,
+      "sampled_count": 13,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thecollegeinvestor.com/38120/arrived-homes-review",
+      "url_count": 1,
+      "sampled_count": 18,
+      "traffic_weighted_score": 53.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thehomesihavemade.com/what-kitchen-color-schemes-work-with-oak-cabinets",
+      "url_count": 1,
+      "sampled_count": 16,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/a69701705/how-to-keep-cats-away-from-christmas-tree",
+      "url_count": 1,
+      "sampled_count": 65,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/a70714249/grease-stain-removal-from-clothes",
+      "url_count": 1,
+      "sampled_count": 72,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/a73320634/how-get-rid-of-gnats-with-pantry-items",
+      "url_count": 1,
+      "sampled_count": 39,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/a73592729/streak-free-window-cleaning-trick",
+      "url_count": 1,
+      "sampled_count": 29,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/crafts-diy/g34237987/diy-christmas-wreath",
+      "url_count": 1,
+      "sampled_count": 55,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/crafts-diy/g37388745/pine-cone-crafts",
+      "url_count": 1,
+      "sampled_count": 60,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/decorating-ideas/a73962524/things-to-toss-from-garage",
+      "url_count": 1,
+      "sampled_count": 75,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/gardening",
+      "url_count": 22,
+      "sampled_count": 533,
+      "traffic_weighted_score": 53.44,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/gardening/a70976778/when-to-prune-hydrangeas",
+      "url_count": 1,
+      "sampled_count": 41,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/gardening/a71096818/shade-tolerant-vegetables",
+      "url_count": 1,
+      "sampled_count": 22,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/gardening/a73762308/how-to-save-dahlia-tubers-for-next-season",
+      "url_count": 1,
+      "sampled_count": 17,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/gardening/a74208770/when-to-prune-fruit-trees",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/pets/a40446248/how-to-get-rid-of-fleas",
+      "url_count": 1,
+      "sampled_count": 45,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "thepioneerwoman.com/home-lifestyle/pets/g70158640/medium-sized-dog-breeds-guide",
+      "url_count": 1,
+      "sampled_count": 80,
+      "traffic_weighted_score": 45.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "timesunion.com/realestate",
+      "url_count": 2,
+      "sampled_count": 51,
+      "traffic_weighted_score": 60.24,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "tomsguide.com/home/smart-home",
+      "url_count": 7,
+      "sampled_count": 131,
+      "traffic_weighted_score": 53.67,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "townandcountrymag.com/style/home-decor",
+      "url_count": 3,
+      "sampled_count": 68,
+      "traffic_weighted_score": 61.65,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "townandcountrymag.com/style/home-decor/a69438739/best-mahjong-sets",
+      "url_count": 1,
+      "sampled_count": 77,
+      "traffic_weighted_score": 62.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "townandcountrymag.com/style/home-decor/g60455891/best-quiet-luxury-amazon-home-finds",
+      "url_count": 1,
+      "sampled_count": 69,
+      "traffic_weighted_score": 61.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "twofeetfirst.net/update-kitchen-cabinet-doors-for-cheap",
+      "url_count": 1,
+      "sampled_count": 19,
+      "traffic_weighted_score": 46.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "veranda.com/home-decorators/design-trends",
+      "url_count": 1,
+      "sampled_count": 15,
+      "traffic_weighted_score": 68.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "veranda.com/home-decorators/g28982035/christmas-tree-ideas",
+      "url_count": 1,
+      "sampled_count": 23,
+      "traffic_weighted_score": 54.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "whowhatwear.com/living/home/best-candles-2026",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 52.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "wptv.com/money/real-estate-news",
+      "url_count": 3,
+      "sampled_count": 61,
+      "traffic_weighted_score": 52.28,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "wptv.com/money/real-estate-news/the-next-step-for-florida-homeowners-looking-for-amendment-3-tax-savings",
+      "url_count": 1,
+      "sampled_count": 12,
+      "traffic_weighted_score": 60.0,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    },
+    {
+      "target": "wsj.com/real-estate/luxury-homes",
+      "url_count": 9,
+      "sampled_count": 163,
+      "traffic_weighted_score": 57.44,
+      "irrelevant_url_count": 0,
+      "irrelevant_sampled_count": 0,
+      "irrelevant_traffic_share": 0.0,
+      "relevant_url_count": 0
+    }
+  ],
+  "miss_candidates_top_100": [
+    {
+      "url": "elledecor.com/design-decorate/trends/g9169186/outdated-home-decor-trends",
+      "score": 68,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes, home design and renovation"
+    },
+    {
+      "url": "buzzfeed.com/lizmrichardson/modern-home-design-trends-people-hate-2026-fs",
+      "score": 67,
+      "sampled_count": 14,
+      "reason": "relevant cues: homes, home design and renovation"
+    },
+    {
+      "url": "housebeautiful.com/entertaining/holidays-celebrations/g999/christmas-home-decor",
+      "score": 62,
+      "sampled_count": 12,
+      "reason": "relevant cues: homes, home design and renovation"
+    },
+    {
+      "url": "thestreet.com/fed/fed-december-interest-rate-decision-november-jobs-report",
+      "score": 62,
+      "sampled_count": 11,
+      "reason": "relevant cues: mortgages and financing"
+    },
+    {
+      "url": "yahoo.com/creators/lifestyle/story/woman-thinks-her-favorite-backyard-cat-is-moving-away-but-his-owner-returns-with-an-unexpected-offer-181309692.html",
+      "score": 61,
+      "sampled_count": 11,
+      "reason": "relevant cues: outdoor living, relocation and neighborhoods"
+    },
+    {
+      "url": "buzzfeed.com/natashajokic1/trump-white-house-christmas-decor-biden",
+      "score": 60,
+      "sampled_count": 12,
+      "reason": "relevant cues: homes, home design and renovation"
+    },
+    {
+      "url": "boredpanda.com/entitled-realtor-makes-ridiculous-demands",
+      "score": 59,
+      "sampled_count": 11,
+      "reason": "relevant cues: housing and real estate, home selling"
+    },
+    {
+      "url": "abc7chicago.com/post/marjorie-allabastro-injured-irving-park-chicago-shooting-mother-2-prominent-realtor-local-leaders/20111269",
+      "score": 59,
+      "sampled_count": 10,
+      "reason": "relevant cues: housing and real estate, home selling"
+    },
+    {
+      "url": "financialsamurai.com/pay-off-mortgage-before-retirement",
+      "score": 59,
+      "sampled_count": 10,
+      "reason": "relevant cues: mortgages and financing"
+    },
+    {
+      "url": "nypost.com/2026/10/23/real-estate/simone-biles-in-tears-as-she-and-jonathan-owens-sell-lavish-texas-home-for-up-to-1-24m",
+      "score": 58,
+      "sampled_count": 15,
+      "reason": "relevant cues: homes, housing and real estate"
+    },
+    {
+      "url": "nypost.com/2026/12/02/real-estate/warren-buffett-never-left-the-omaha-home-he-bought-in-1958",
+      "score": 58,
+      "sampled_count": 12,
+      "reason": "relevant cues: homes, housing and real estate"
+    },
+    {
+      "url": "yahoo.com/news/us/articles/migrants-jump-burning-building-housing-155105983.html",
+      "score": 58,
+      "sampled_count": 11,
+      "reason": "relevant cues: housing and real estate"
+    },
+    {
+      "url": "gardeningknowhow.com/garden-how-to/beneficial/help-backyard-birds-fatten-up-in-winter",
+      "score": 57,
+      "sampled_count": 9,
+      "reason": "relevant cues: outdoor living"
+    },
+    {
+      "url": "yahoo.com/finance/real-estate/articles/buy-400-000-house-vs-153243665.html",
+      "score": 56,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes, housing and real estate"
+    },
+    {
+      "url": "cnet.com/home/kitchen-and-household/best-coffee-maker",
+      "score": 56,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes, home design and renovation"
+    },
+    {
+      "url": "elledecor.com/design-decorate/room-ideas/g9905311/kitchen-styles",
+      "score": 56,
+      "sampled_count": 10,
+      "reason": "relevant cues: home design and renovation"
+    },
+    {
+      "url": "nypost.com/2026/10/03/real-estate/la-mansion-tax-blocked-9100-homes-killed-16650-jobs-and-cost-452m-report",
+      "score": 56,
+      "sampled_count": 9,
+      "reason": "relevant cues: homes, housing and real estate"
+    },
+    {
+      "url": "southernliving.com/what-does-it-mean-when-coyote-is-around-neighborhood-in-daylight-12289852",
+      "score": 55,
+      "sampled_count": 10,
+      "reason": "relevant cues: relocation and neighborhoods"
+    },
+    {
+      "url": "yahoo.com/lifestyle/family-relationships/articles/forget-florida-orlando-boomers-moving-220000575.html",
+      "score": 55,
+      "sampled_count": 10,
+      "reason": "relevant cues: relocation and neighborhoods"
+    },
+    {
+      "url": "xda-developers.com/skip-the-10gbe-switch-because-one-sfp-port-is-all-most-home-networks-need",
+      "score": 54,
+      "sampled_count": 17,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "elitedaily.com/lifestyle/whimsical-things-that-make-your-home-so-much-more-interesting",
+      "score": 54,
+      "sampled_count": 16,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "polygon.com/netflix-home-of-anime-official-hub",
+      "score": 54,
+      "sampled_count": 15,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "xda-developers.com/a-retired-android-phone-makes-a-better-home-assistant-voice-assistant-than-any-smart-speaker",
+      "score": 54,
+      "sampled_count": 15,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "yahoo.com/lifestyle/family-relationships/articles/oregon-tenant-comes-home-her-134500248.html",
+      "score": 54,
+      "sampled_count": 15,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "businessinsider.com/donald-trump-white-house-decor-oval-office-photos-2025-4",
+      "score": 54,
+      "sampled_count": 14,
+      "reason": "relevant cues: homes, home design and renovation"
+    },
+    {
+      "url": "bustle.com/life/the-cheapest-bougiest-home-upgrades-on-amazon",
+      "score": 54,
+      "sampled_count": 14,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "copykat.com/olive-garden-chicken-and-gnocchi-soup",
+      "score": 54,
+      "sampled_count": 14,
+      "reason": "relevant cues: outdoor living"
+    },
+    {
+      "url": "elitedaily.com/lifestyle/weird-hacks-that-make-your-home-way-nicer",
+      "score": 54,
+      "sampled_count": 14,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "faceit.com/pt/home",
+      "score": 54,
+      "sampled_count": 14,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "popularmechanics.com/home/tools/g1358/gifts-for-handyman",
+      "score": 54,
+      "sampled_count": 14,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "bustle.com/life/badass-things-for-your-home-that-you-didnt-know-existed",
+      "score": 54,
+      "sampled_count": 13,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "lecremedelacrumb.com/easy-olive-garden-zuppa-toscana-soup",
+      "score": 54,
+      "sampled_count": 13,
+      "reason": "relevant cues: outdoor living"
+    },
+    {
+      "url": "yahoo.com/lifestyle/family-relationships/articles/omaha-home-where-warren-buffett-194625670.html",
+      "score": 54,
+      "sampled_count": 13,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "countryliving.com/home-maintenance/cleaning/a27284947/how-to-get-rid-of-fruit-flies",
+      "score": 54,
+      "sampled_count": 12,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "damndelicious.net/2014/05/17/olive-garden-pasta-e-fagioli",
+      "score": 54,
+      "sampled_count": 12,
+      "reason": "relevant cues: outdoor living"
+    },
+    {
+      "url": "elitedaily.com/lifestyle/bougie-things-for-your-home-that-are-dirt-cheap",
+      "score": 54,
+      "sampled_count": 12,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "elitedaily.com/lifestyle/classy-but-cheap-things-thatll-make-your-home-so-bougie",
+      "score": 54,
+      "sampled_count": 12,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "gimmesomeoven.com/zuppa-toscana-a-la-olive-garden",
+      "score": 54,
+      "sampled_count": 12,
+      "reason": "relevant cues: outdoor living"
+    },
+    {
+      "url": "mic.com/life/most-badass-sht-for-your-home-under-30-on-amazon",
+      "score": 54,
+      "sampled_count": 12,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "wowt.com/2026/12/01/teen-accused-crashing-car-into-omaha-home-hurting-child-appears-court",
+      "score": 54,
+      "sampled_count": 12,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "bustle.com/life/these-hidden-gems-on-amazon-can-make-your-home-look-10x-better-for-less-than-35",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "bustle.com/wellness/at-home-date-night-ideas",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "cnet.com/home/security/package-theft-advice",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "cookieclicker.fandom.com/wiki/garden",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: outdoor living"
+    },
+    {
+      "url": "countryliving.com/home-maintenance/a73894011/never-leave-things-plugged-in-home",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "elitedaily.com/lifestyle/bougie-things-for-your-home-that-are-really-really-cheap-on-amazon",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "elitedaily.com/lifestyle/bougie-things-under-30-thatll-make-your-home-sexy-as-hell",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "kwch.com/2026/12/01/remains-4-women-who-went-missing-separate-cases-found-same-home-years-later",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "popularmechanics.com/home/a24797353/home-generator",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "popularmechanics.com/home/g37328209/best-christmas-gifts-for-men",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "prevention.com/health/a20428909/home-remedies-boils",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "the-sun.com/tv/17394230/macaulay-culkin-home-alone-earnings",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "thepioneerwoman.com/home-lifestyle/a35617884/best-dad-jokes",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "tomsguide.com/home/electric-toothbrush-deal-black-friday-health-oral-b",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "usatoday.com/story/news/state/texas/2026/12/03/texas-attorney-general-elect-nathan-johnson-bathroom-bill-ten-commandments-ken-paxton/93067825007",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: home design and renovation"
+    },
+    {
+      "url": "wcax.com/2026/12/02/cat-shipped-600-miles-home-after-getting-sealed-amazon-return-box",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "yahoo.com/lifestyle/articles/calm-home-isn-t-having-103007062.html",
+      "score": 54,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "12onyourside.com/2026/12/03/pet-dogs-fatally-attack-two-owners-campbell-county-home",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "bustle.com/life/legitimately-awesome-things-that-fix-the-tacky-gross-problems-around-your-home",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "bustle.com/life/things-for-your-home-you-didnt-know-existed-that-make-life-10x-easier",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "countryliving.com/gardening/garden-ideas/g39326354/best-amazon-garden-tools",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: outdoor living"
+    },
+    {
+      "url": "countryliving.com/home-maintenance/a26935824/how-to-get-rid-of-mice",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "dailymail.com/home/latest/index.html",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "dailymail.com/snapchat/article-16338969/womens-remains-dead-michigan-mans-home-stepdaughter-isnt-surprised.html",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "eatthis.com/home-exercises-rebuild-muscle-after-60",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "gardeningknowhow.com/garden-how-to/beneficial/how-to-befriend-a-deer",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: outdoor living"
+    },
+    {
+      "url": "guitarplayer.com/guitars/electric-guitars/fender-acquires-g-and-l-bringing-this-important-chapter-of-leo-fenders-work-home",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "housedigest.com/1527215/ways-reuse-dryer-lint-around-home",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "rainbowplantlife.com/how-to-make-amazing-hummus-at-home",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "themagicalslowcooker.com/slow-cooker-olive-garden-chicken-pasta",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: outdoor living"
+    },
+    {
+      "url": "wrdw.com/2026/12/03/local-schools-keep-kids-home-sc-struggles-with-flu",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "wsmv.com/2026/12/02/cat-shipped-600-miles-home-after-getting-sealed-amazon-return-box",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "yahoo.com/finance/healthcare/articles/keeps-medicaid-home-aide-stay-210449320.html",
+      "score": 54,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "bustle.com/life/best-home-gifts-2026",
+      "score": 54,
+      "sampled_count": 9,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "bustle.com/life/common-mistakes-you-dont-realize-make-your-home-look-cheap",
+      "score": 54,
+      "sampled_count": 9,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "damndelicious.net/2018/03/03/instant-pot-olive-garden-zuppa-toscana-copycat",
+      "score": 54,
+      "sampled_count": 9,
+      "reason": "relevant cues: outdoor living"
+    },
+    {
+      "url": "goodhousekeeping.com/health/a70397138/home-remedies-constipation",
+      "score": 54,
+      "sampled_count": 9,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "hindustantimes.com/lifestyle/health/cult-walking-pad-review-i-already-have-access-to-gym-treadmills-so-why-did-i-start-using-this-cult-walking-pad-at-home-best-walking-pad-101796298869340.html",
+      "score": 54,
+      "sampled_count": 9,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "people.com/home-alone-director-chris-columbus-remembers-having-to-fire-awful-actor-12261115",
+      "score": 54,
+      "sampled_count": 9,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "people.com/prince-harry-secretly-reunited-with-king-charles-at-balmoral-for-first-time-since-moving-back-to-the-u-k-12286065",
+      "score": 54,
+      "sampled_count": 9,
+      "reason": "relevant cues: relocation and neighborhoods"
+    },
+    {
+      "url": "popularmechanics.com/home/tools/reviews/g1760/50-tools-everyone-should-own",
+      "score": 54,
+      "sampled_count": 9,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "yahoo.com/lifestyle/pets-animals/articles/shelter-dog-patient-wait-home-143705629.html",
+      "score": 54,
+      "sampled_count": 9,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "yahoo.com/news/world/articles/haitians-return-neighborhoods-reclaimed-gangs-160212647.html",
+      "score": 54,
+      "sampled_count": 9,
+      "reason": "relevant cues: relocation and neighborhoods"
+    },
+    {
+      "url": "nypost.com/2026/09/25/real-estate/sf-renter-hesitates-to-accept-35k-buyout-in-brutal-market",
+      "score": 53,
+      "sampled_count": 12,
+      "reason": "relevant cues: housing and real estate"
+    },
+    {
+      "url": "worldanimalfoundation.org/dogs/perfect-dog-breeds-to-thrive-in-small-homes",
+      "score": 53,
+      "sampled_count": 12,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "cnet.com/tech/computing/formlabs-new-studio-1-sets-a-delightfully-high-bar-for-resin-3d-printers-at-home",
+      "score": 53,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "dailymail.com/news/article-16335823/mothers-horrifying-journals-written-died-starving-alongside-husband-son-inside-connecticut-home-skeletal-bodies-discovered-foreclosure-auction.html",
+      "score": 53,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "dailymail.com/news/article-16339109/boy-crash-car-family-home-death.html",
+      "score": 53,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "housebeautiful.com/lifestyle/g26859396/movie-homes-you-can-visit",
+      "score": 53,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "loudersound.com/news/ozzy-osbourne-mama-im-coming-home-back-to-the-beginning-performance-released-tony-iommi-pays-tribute-black-sabbath",
+      "score": 53,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "materialsix.com/winter-front-porch-decor-ideas",
+      "score": 53,
+      "sampled_count": 10,
+      "reason": "relevant cues: home design and renovation"
+    },
+    {
+      "url": "wfaa.com/article/news/local/outreach/wednesdays-child/i-want-to-get-adopted-meet-the-11-year-old-hoping-for-his-forever-home/287-ebdaa2db-b21b-4537-93a3-ec5dde214ecb",
+      "score": 53,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "yahoo.com/finance/real-estate/articles/jpmorgan-bad-news-americans-waiting-181814434.html",
+      "score": 53,
+      "sampled_count": 10,
+      "reason": "relevant cues: housing and real estate"
+    },
+    {
+      "url": "yahoo.com/news/us/articles/woman-found-slain-her-home-224606524.html",
+      "score": 53,
+      "sampled_count": 10,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "blesserhouse.com/18-simple-natural-christmas-decor-ideas-you-can-do-yourself",
+      "score": 53,
+      "sampled_count": 9,
+      "reason": "relevant cues: home design and renovation"
+    },
+    {
+      "url": "bustle.com/life/people-who-organize-homes-swear-by-these-clever-things-that-declutter-so-much-sht",
+      "score": 53,
+      "sampled_count": 9,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "kristv.com/news/local-news/in-your-neighborhood/corpus-christi/corpus-christi-artists-keep-christmas-window-painting-tradition-alive",
+      "score": 53,
+      "sampled_count": 9,
+      "reason": "relevant cues: relocation and neighborhoods"
+    },
+    {
+      "url": "ksdk.com/article/news/local/we-all-are-to-blame-90-year-old-found-dead-in-snow-outside-her-wellston-home-identified/63-15beeead-96ee-41b2-821b-6ee2c0ae0e6c",
+      "score": 53,
+      "sampled_count": 9,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "nypost.com/2026/12/02/us-news/glendales-massive-water-bill-hike-sparks-outrage-from-homeowners",
+      "score": 52,
+      "sampled_count": 12,
+      "reason": "relevant cues: homes"
+    },
+    {
+      "url": "newatlas.com/tiny-houses/selkirk-mint",
+      "score": 52,
+      "sampled_count": 11,
+      "reason": "relevant cues: homes"
+    }
+  ],
+  "crawl_results": [
+    {
+      "url": "nypost.com/2026/11/09/real-estate/inside-jensen-huangs-38m-san-francisco-mansion",
+      "outcome": "crawled",
+      "status_code": 200,
+      "reason": "content_extracted",
+      "cache_hit": true
+    },
+    {
+      "url": "realtor.com/realestateforsale",
+      "outcome": "skipped",
+      "status_code": null,
+      "reason": "robots_disallow_or_unavailable",
+      "cache_hit": false
+    },
+    {
+      "url": "zillow.com/homes",
+      "outcome": "skipped",
+      "status_code": null,
+      "reason": "robots_disallow_or_unavailable",
+      "cache_hit": false
+    },
+    {
+      "url": "goodhousekeeping.com/home/craft-ideas/a74471010/napkin-folding-ideas",
+      "outcome": "crawled",
+      "status_code": 200,
+      "reason": "content_extracted",
+      "cache_hit": true
+    },
+    {
+      "url": "rightmove.co.uk/property-to-rent/find.html",
+      "outcome": "skipped",
+      "status_code": null,
+      "reason": "robots_disallow_or_unavailable",
+      "cache_hit": false
+    },
+    {
+      "url": "atlas.taboolanews.com/video-page/2220350646723528326",
+      "outcome": "skipped",
+      "status_code": null,
+      "reason": "robots_disallow_or_unavailable",
+      "cache_hit": false
+    },
+    {
+      "url": "townandcountrymag.com/leisure/arts-and-culture/g13787924/hanukkah-facts-history-story",
+      "outcome": "crawled",
+      "status_code": 200,
+      "reason": "content_extracted",
+      "cache_hit": true
+    },
+    {
+      "url": "apnews.com/article/north-korea-kim-missile-engine-test-us-bdc130f08bed4fd569bdd041ce2c67aa",
+      "outcome": "failed",
+      "status_code": 403,
+      "reason": "http_403",
+      "cache_hit": false
+    },
+    {
+      "url": "caranddriver.com/features/g70075403/editors-choice-2026-luxury-suvs",
+      "outcome": "crawled",
+      "status_code": 200,
+      "reason": "content_extracted",
+      "cache_hit": true
+    },
+    {
+      "url": "givemesport.com/wwe-plans-oba-femi-tragic-passing-bronson-reed",
+      "outcome": "skipped",
+      "status_code": null,
+      "reason": "robots_disallow_or_unavailable",
+      "cache_hit": false
+    }
+  ],
+  "approvals": {},
+  "evaluation": {
+    "score_summary": {
+      "matches": {
+        "url_count": 10000,
+        "sampled_count": 193125,
+        "score_min": 5,
+        "score_max": 72,
+        "score_mean": 54.42,
+        "score_bands": {
+          "review": 9366,
+          "not_relevant": 622,
+          "relevant": 12
+        },
+        "sampled_count_by_band": {
+          "review": 181219,
+          "not_relevant": 11605,
+          "relevant": 301
+        }
+      },
+      "misses": {
+        "url_count": 10000,
+        "sampled_count": 108392,
+        "score_min": 0,
+        "score_max": 68,
+        "score_mean": 30.67,
+        "score_bands": {
+          "not_relevant": 8901,
+          "review": 1099
+        },
+        "sampled_count_by_band": {
+          "not_relevant": 96456,
+          "review": 11936
+        }
+      }
+    },
+    "label_status": "no human-reviewed labels supplied; no model update performed",
+    "next_action": "collect reviewed examples before calibration or learning"
+  },
+  "live_target_list_modified": false
+}

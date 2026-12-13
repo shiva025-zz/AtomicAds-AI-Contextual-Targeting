@@ -1,0 +1,11 @@
+sequence,url,sampled_count,url_score,url_confidence,outcome,status_code,reason,cache_hit,final_score,scored_from
+1,nypost.com/2026/11/09/real-estate/inside-jensen-huangs-38m-san-francisco-mansion,118,49,0.88,crawled,200,content_extracted,true,52,crawl
+2,realtor.com/realestateforsale,99,59,0.81,skipped,,robots_disallow_or_unavailable,false,59,url
+3,zillow.com/homes,99,53,0.6,skipped,,robots_disallow_or_unavailable,false,53,url
+4,goodhousekeeping.com/home/craft-ideas/a74471010/napkin-folding-ideas,98,54,0.88,crawled,200,content_extracted,true,11,crawl
+5,rightmove.co.uk/property-to-rent/find.html,98,35,0.63,skipped,,robots_disallow_or_unavailable,false,35,url
+6,atlas.taboolanews.com/video-page/2220350646723528326,21,38,0.49,skipped,,robots_disallow_or_unavailable,false,38,url
+7,townandcountrymag.com/leisure/arts-and-culture/g13787924/hanukkah-facts-history-story,21,38,0.7,crawled,200,content_extracted,true,7,crawl
+8,apnews.com/article/north-korea-kim-missile-engine-test-us-bdc130f08bed4fd569bdd041ce2c67aa,20,38,0.7,failed,403,http_403,false,38,crawl_failed
+9,caranddriver.com/features/g70075403/editors-choice-2026-luxury-suvs,20,38,0.7,crawled,200,content_extracted,true,0,crawl
+10,givemesport.com/wwe-plans-oba-femi-tragic-passing-bronson-reed,20,45,0.7,skipped,,robots_disallow_or_unavailable,false,45,url

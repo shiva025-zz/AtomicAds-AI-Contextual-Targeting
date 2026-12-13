@@ -1,0 +1,115 @@
+{
+  "run_id": "atomicads-20261213T070034Z-b727dbf2",
+  "started_at": "2026-12-13T07:00:34.038787+00:00",
+  "authoritative": true,
+  "mode": "crawl_enriched",
+  "configuration": {
+    "crawl_limit": 10,
+    "crawler_enabled": true,
+    "scoring_model": "keyword+tfidf-url-baseline",
+    "crawler": {
+      "user_agent": "AtomicAdsAI/0.1 (contextual advertising research; polite crawler)",
+      "min_interval_seconds_per_domain": 1.0,
+      "timeout_seconds": 12.0,
+      "max_bytes": 1500000,
+      "retries": 2,
+      "max_redirects": 3,
+      "robots_policy_ttl_seconds": 86400,
+      "failure_cache_ttl_seconds": 3600,
+      "cache_file_name": "http.sqlite3"
+    }
+  },
+  "input_files": {
+    "target_list": {
+      "file_name": "target_list.csv",
+      "size_bytes": 63438,
+      "sha256": "ddcf6361be11a159cf84774856dc6c9e5e4246b41f936ca4e36501023761fe75"
+    },
+    "match_log": {
+      "file_name": "match_log.csv",
+      "size_bytes": 592861,
+      "sha256": "da59a5b36eb8eeabe75e2e4cdb0568b45418eaf24e6733086bff65bbb4af80b7"
+    },
+    "miss_log": {
+      "file_name": "miss_log.csv",
+      "size_bytes": 677134,
+      "sha256": "a21fa6b7171de3205f74f18b1990c4e589f78ec61e8dd0310758b549bb838a46"
+    }
+  },
+  "artifacts": {
+    "scored_matches.csv": {
+      "path": "outputs/scored_matches.csv",
+      "sha256": "06772df55bbad3acb852af962de53a4cf5dbc6e5a8fc958492b3b8ee6861e2d6",
+      "size_bytes": 1254677
+    },
+    "scored_misses.csv": {
+      "path": "outputs/scored_misses.csv",
+      "sha256": "bdb2849e5b34a9e831490da2b203c310815fc9eec1b2d8266d1a0d7ef8f5f71e",
+      "size_bytes": 1110585
+    },
+    "recommendations.csv": {
+      "path": "outputs/recommendations.csv",
+      "sha256": "a38911d997c18a51139da8b50636a8aec32965bd69bec45b48663d0949663f6a",
+      "size_bytes": 58
+    },
+    "crawl_log.csv": {
+      "path": "reports/crawl_log.csv",
+      "sha256": "ad92e50fc09b6b3a5ca9dd982671f767c009e8cfa9eae9f4fe6f1a1e4314d79e",
+      "size_bytes": 1333
+    },
+    "crawl_summary.json": {
+      "path": "reports/crawl_summary.json",
+      "sha256": "7411937d6c610fcb6fe846afceeda3a2faa835a3ac21a3aca0b47d3bb552d058",
+      "size_bytes": 1119
+    },
+    "inventory_analysis.json": {
+      "path": "reports/inventory_analysis.json",
+      "sha256": "4274ba224b843869df6eff92b66279ecb75f784b071b10ad75ece965c6bdadb7",
+      "size_bytes": 370383
+    },
+    "cost_estimate.json": {
+      "path": "reports/cost_estimate.json",
+      "sha256": "6d193b6004b3430646754aafaff7696c10bda5b9e975fca28233958b748b647c",
+      "size_bytes": 8173
+    },
+    "agent_run.json": {
+      "path": "reports/agent_run.json",
+      "sha256": "9d0c0ec9130e2076dcf75b6e1febb0acf91d3129a56f4d0546ca7d50fe14a44f",
+      "size_bytes": 124136
+    },
+    "crawl_cache.sqlite3": {
+      "path": "reports/crawl_cache.sqlite3",
+      "sha256": "39c4deff4df2cde1076b41a3365b47cb53920791d7ffbcd23a370a6d2ac14b36",
+      "size_bytes": 3506176
+    },
+    "output_validation.json": {
+      "path": "reports/output_validation.json",
+      "sha256": "f34491abf6e6ec644d9ba532219c9b7e5b4c9641ad0d17df66cb8f7a9751376d",
+      "size_bytes": 977
+    },
+    "offline_reproducibility.json": {
+      "path": "reports/offline_reproducibility.json",
+      "sha256": "bd0ef3d790b20c097f7e0caa7501f61176cdcb013e5ef4a6fa66846ac267e343",
+      "size_bytes": 4141
+    },
+    "submission_writeup_pdf": {
+      "path": "docs/submission_writeup.pdf",
+      "sha256": "c9b31a41ce7e93b0b3c04a240627ee4d116a0a150e34d7c339ebf361da7af420",
+      "size_bytes": 5981
+    },
+    "submission_writeup_markdown": {
+      "path": "docs/submission_writeup.md",
+      "sha256": "53780006da3976605603cd73ecc677b10fd5785b56c0164dddfc7093437ff8c1",
+      "size_bytes": 5924
+    },
+    "pdf_validation.json": {
+      "path": "reports/pdf_validation.json",
+      "sha256": "e46af385deb2101ebc083f56d82a8c81756ff8250e63377d071270d82fd44aa3",
+      "size_bytes": 499
+    }
+  },
+  "reproducibility": {
+    "offline": "Re-run the same source CSV hashes with the same model/configuration; offline CSV outputs are deterministic.",
+    "crawl_enriched": "Requires the included run-scoped crawl_cache.sqlite3 snapshot while cached entries and robots policies remain fresh; external pages and robots rules may later change."
+  }
+}

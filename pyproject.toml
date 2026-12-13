@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atomicads-ai"
+version = "0.1.0"
+description = "Contextual advertising feedback loop for the AtomicAds assignment"
+requires-python = ">=3.11"
+dependencies = [
+    "plotly==7.2.0",
+    "streamlit==1.68.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9.0"]
+semantic = ["sentence-transformers==6.3.0"]
+docs = ["reportlab==5.1.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+

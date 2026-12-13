@@ -1,0 +1,93 @@
+{
+  "reference_authoritative_run_id": "atomicads-20261213T070034Z-b727dbf2",
+  "mode": "offline",
+  "inputs": {
+    "target_list": {
+      "file_name": "target_list.csv",
+      "sha256": "ddcf6361be11a159cf84774856dc6c9e5e4246b41f936ca4e36501023761fe75",
+      "size_bytes": 63438
+    },
+    "match_log": {
+      "file_name": "match_log.csv",
+      "sha256": "da59a5b36eb8eeabe75e2e4cdb0568b45418eaf24e6733086bff65bbb4af80b7",
+      "size_bytes": 592861
+    },
+    "miss_log": {
+      "file_name": "miss_log.csv",
+      "sha256": "a21fa6b7171de3205f74f18b1990c4e589f78ec61e8dd0310758b549bb838a46",
+      "size_bytes": 677134
+    }
+  },
+  "run_a_id": "atomicads-20261213T070721Z-e10a90cf",
+  "run_b_id": "atomicads-20261213T070725Z-4b0d8f07",
+  "run_a_runtime_seconds": 2.778,
+  "run_b_runtime_seconds": 2.754,
+  "comparisons": {
+    "outputs/scored_matches.csv": {
+      "byte_identical": true,
+      "first_sha256": "caf27cebc1a9e240e9a5ac46879f80fbed67f3c7931cfdb71a7bd02586d24ccf",
+      "second_sha256": "caf27cebc1a9e240e9a5ac46879f80fbed67f3c7931cfdb71a7bd02586d24ccf",
+      "size_bytes_first": 1254303,
+      "size_bytes_second": 1254303
+    },
+    "outputs/scored_misses.csv": {
+      "byte_identical": true,
+      "first_sha256": "8332a4dbf8337bad45a0b933e1925b09878848ee04e2b74303e301008318802d",
+      "second_sha256": "8332a4dbf8337bad45a0b933e1925b09878848ee04e2b74303e301008318802d",
+      "size_bytes_first": 1110274,
+      "size_bytes_second": 1110274
+    },
+    "outputs/recommendations.csv": {
+      "byte_identical": true,
+      "first_sha256": "a38911d997c18a51139da8b50636a8aec32965bd69bec45b48663d0949663f6a",
+      "second_sha256": "a38911d997c18a51139da8b50636a8aec32965bd69bec45b48663d0949663f6a",
+      "size_bytes_first": 58,
+      "size_bytes_second": 58
+    },
+    "reports/inventory_analysis.json": {
+      "byte_identical": false,
+      "first_sha256": "e1f3de807f574404c7a4f6451f55ab51018ac5f9ef82ae45ce7ab7f263a98138",
+      "second_sha256": "46ba310d25143fbe2a76207e058784083adae77c6794fc8a21a579119e4fe806",
+      "size_bytes_first": 367455,
+      "size_bytes_second": 367453
+    },
+    "reports/agent_run.json": {
+      "byte_identical": false,
+      "first_sha256": "f4a509cd5a3a73e92268861df0fce10a0101ae65eb0c5fac2aa98a8e8d393f11",
+      "second_sha256": "9cad7e9564889968357e6c681d3d50feefec2761a44f7c8bce36036d03f5f697",
+      "size_bytes_first": 121513,
+      "size_bytes_second": 121513
+    },
+    "reports/crawl_log.csv": {
+      "byte_identical": true,
+      "first_sha256": "dc620f61b80d7f7d816de9dfe1fa1b267caa1b37c2d89366caa215a22b4c64f4",
+      "second_sha256": "dc620f61b80d7f7d816de9dfe1fa1b267caa1b37c2d89366caa215a22b4c64f4",
+      "size_bytes_first": 114,
+      "size_bytes_second": 114
+    },
+    "reports/crawl_summary.json": {
+      "byte_identical": false,
+      "first_sha256": "149506df001914994f7f699d138034a03aa14eaad2527a36d4944d3ce6dfc6e3",
+      "second_sha256": "e321a52b959db288df2fbef4a6f935a01526a2857370cc444e8be3d1fe2ef93d",
+      "size_bytes_first": 343,
+      "size_bytes_second": 343
+    },
+    "reports/cost_estimate.json": {
+      "byte_identical": false,
+      "first_sha256": "907a130fc8aa45d7d7623ba14de32503f3178e930af4564da110c9c256114599",
+      "second_sha256": "569bf4ac5cb13c1ea6947362a4832519f1db2a628217e0155ce4014c6f6be9c7",
+      "size_bytes_first": 8176,
+      "size_bytes_second": 8169
+    },
+    "reports/run_manifest.json": {
+      "byte_identical": false,
+      "first_sha256": "3d21c5df3ca99847ef3101623cf35944af9dbe6bf5fb9ff4ef7b81756a16b90e",
+      "second_sha256": "adf6ffd72abc8d8b727be891eb7edbb0642e5943c4e56b19272e44b4a5303acb",
+      "size_bytes_first": 2787,
+      "size_bytes_second": 2787
+    }
+  },
+  "byte_identical_required_csvs": true,
+  "byte_identical_all_artifacts": false,
+  "interpretation": "Required scored/recommendation CSVs are compared exactly. Run-specific JSON reports include run IDs, UTC timestamps, and measured timings, so they are expected to differ byte-for-byte even when their deterministic score content agrees."
+}

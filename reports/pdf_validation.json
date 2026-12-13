@@ -1,0 +1,11 @@
+{
+  "run_id": "atomicads-20261213T070034Z-b727dbf2",
+  "pdf_path": "docs/submission_writeup.pdf",
+  "page_count": 1,
+  "maximum_pages": 2,
+  "page_count_check": "passed",
+  "verification_method": "Counted ReportLab PDF page objects programmatically and required a non-empty PDF.",
+  "pdf_sha256": "c9b31a41ce7e93b0b3c04a240627ee4d116a0a150e34d7c339ebf361da7af420",
+  "pdf_size_bytes": 5981,
+  "markdown_source_sha256": "53780006da3976605603cd73ecc677b10fd5785b56c0164dddfc7093437ff8c1"
+}

@@ -1,0 +1,37 @@
+{
+  "run_id": "atomicads-20261213T070034Z-b727dbf2",
+  "started_at": "2026-12-13T07:00:34.038787+00:00",
+  "mode": "crawl_enriched",
+  "selected_count": 10,
+  "outcomes": {
+    "crawled": 4,
+    "skipped": 5,
+    "failed": 1
+  },
+  "http_requests": 16,
+  "external_content_used": true,
+  "cache_snapshot": {
+    "included": true,
+    "path": "crawl_cache.sqlite3",
+    "sha256": "39c4deff4df2cde1076b41a3365b47cb53920791d7ffbcd23a370a6d2ac14b36",
+    "touched_cache_keys": 25,
+    "rate_limited_domains": [
+      "apnews.com",
+      "atlas.taboolanews.com",
+      "caranddriver.com",
+      "givemesport.com",
+      "goodhousekeeping.com",
+      "nypost.com",
+      "realtor.com",
+      "rightmove.co.uk",
+      "townandcountrymag.com",
+      "www.caranddriver.com",
+      "www.goodhousekeeping.com",
+      "www.townandcountrymag.com",
+      "zillow.com"
+    ],
+    "robots_policy_ttl_seconds": 86400,
+    "failure_cache_ttl_seconds": 3600,
+    "note": "Run-scoped response cache snapshot for selected pages and robots policies; public content can change and policies expire."
+  }
+}

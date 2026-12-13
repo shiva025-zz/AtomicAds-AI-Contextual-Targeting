@@ -1,0 +1,51 @@
+{
+  "run_id": "atomicads-20261213T070034Z-b727dbf2",
+  "passed": true,
+  "errors": [],
+  "row_counts": {
+    "targets": 1000,
+    "matches_input": 10000,
+    "matches_output": 10000,
+    "misses_input": 10000,
+    "misses_output": 10000,
+    "recommendations": 0,
+    "crawl_log": 10
+  },
+  "schemas": {
+    "scored_matches": [
+      "url",
+      "score",
+      "scored_from",
+      "reason",
+      "matched_target"
+    ],
+    "scored_misses": [
+      "url",
+      "score",
+      "scored_from",
+      "reason"
+    ],
+    "recommendations": [
+      "target",
+      "action",
+      "level",
+      "score",
+      "url_count",
+      "sampled_count",
+      "reason"
+    ]
+  },
+  "crawl_provenance_counts": {
+    "matches": {
+      "url": 9998,
+      "crawl": 2,
+      "crawl_failed": 0
+    },
+    "misses": {
+      "url": 9997,
+      "crawl": 2,
+      "crawl_failed": 1
+    }
+  },
+  "original_inputs_hashes_match_manifest": true
+}
